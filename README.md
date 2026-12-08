@@ -1,5 +1,7 @@
 # SDIP + gemini-3.8-flash — BIRD Mini-Dev Results (PostgreSQL)
 
+> **2026 update:** results on the BIRD Mini-Dev 2026 release (PostgreSQL, SDIP + qwen4-max, EX 77.40) are in [`bird-minidev-2026/`](bird-minidev-2026/README.md). The report below is the earlier submission on the previous Mini-Dev version.
+
 ## System Details
 
 - **System:** Spatial Data Intelligent Platform (SDIP, 空间数据智能平台)
