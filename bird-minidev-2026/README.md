@@ -32,6 +32,22 @@
 
 **Earlier result.** The first version of this report (2026-12-08) gave 77.40 (two runs: 77.40 and 77.60). Its files are kept in `results/2026-12-08/`. The changes since then are listed under "What we used during development".
 
+## Same model without the platform
+
+To show what the platform adds, we ran the same model on its own with BIRD's official fixed baseline prompt (`baseline_inference/mini_dev_postgresql.jsonl` of the 2026 release, each row's `prompt` sent unchanged, last ```sql block taken as the answer). Model settings are the ones the platform uses: Qwen4-Max, low thinking (budget 1,024 tokens), temperature 0. Two runs on 2026-12-09, scored with the official script (default timeout):
+
+| Difficulty | Qwen4-Max alone (run 1 / run 2 / mean) | SDIP + Qwen4-Max (mean) |
+|---|---|---|
+| Simple (8) | 75.00 / 62.50 / 68.75 | 75.00 |
+| Moderate (32) | 71.88 / 68.75 / 70.31 | 81.25 |
+| Challenging (460) | 58.26 / 58.04 / 58.15 | 78.48 |
+| **Total (500)** | **59.40 / 58.80 / 59.10** | **78.60** |
+
+- Run 1 scored 59.60 and 59.40 in two scorings; we use the lower value. Run 2 scored 58.80 both times.
+- With the platform the same model scores about 19.5 points higher; almost all of the gain is on challenging questions. The cost is time: median response 7.2 s for the model alone versus 15.8–17.6 s through the platform.
+- These baseline runs use low thinking to match the platform's setting, so they are not directly comparable with baseline rows on the leaderboard, which may use other reasoning settings.
+- Files: `results/qwen4-max-bare/`.
+
 ## Method
 
 **Per question.** The question is sent to the platform's agent as `BIRD Mini-Dev <db_id> 库：<question> 提示：<evidence>`. The agent's first step is deterministic: it calls the semantic-layer answer tool with the original wording. Inside that tool:
